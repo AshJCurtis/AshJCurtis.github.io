@@ -84,10 +84,11 @@ document.querySelectorAll('.video').forEach(function (b) {
   b.addEventListener('click', function () {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0';
-    f.title = 'TV advert';
+    f.title = 'Give back what Parkinson’s takes TV advert';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.allowFullscreen = true;
     b.replaceWith(f);
+    f.focus();
   });
 });
 </script>

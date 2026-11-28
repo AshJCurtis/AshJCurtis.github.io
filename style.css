@@ -700,3 +700,6 @@ h2 {
 @media (max-width: 640px) { .board { width: calc(100vw - 40px); } }
 
 .case-section + .gallery { margin-top: 40px; }
+
+/* Accessibility pass: small labels reach 4.5:1 */
+.fromto-from .fromto-label, .board-key-label { color: var(--ink-2); }
