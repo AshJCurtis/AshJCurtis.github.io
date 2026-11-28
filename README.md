@@ -1,23 +1,26 @@
-# ashjcurtis.github.io
+# Ash Curtis, content designer and strategist
 
-Portfolio of Ash Curtis, content designer and strategist.
+I turn complex information into accessible digital experiences.
 
-## Adding screenshots
+This is my portfolio. It has 6 recent projects, with the problem, my approach and the outcome for each.
 
-Save screenshots in `images/` as `.png`, using these names:
+**[See my portfolio](https://ashjcurtis.github.io)**
 
-- `chelsea-flower-show.png` (shown in a browser frame)
-- `genomics-toolkit.png` (shown in a browser frame)
-- `research-messaging.png`, `college-websites.png` (optional)
+![My portfolio headline, with a margin note from me suggesting plainer wording](images/social-preview.png)
 
-The TV advert page uses the YouTube video, so it needs no image.
+## Projects
 
-To take a clean screenshot in Chrome, open the page, press Ctrl+Shift+I (Cmd+Option+I on a Mac), then Ctrl+Shift+P (Cmd+Shift+P), type "Capture screenshot" and press Enter. Close any cookie banner first. The frame shows the top of the image, so keep the most important part there.
+- [RHS Chelsea Flower Show garden](https://ashjcurtis.github.io/work/chelsea-flower-show.html)
+- [Give back what Parkinson’s takes](https://ashjcurtis.github.io/work/give-back-tv-advert.html)
+- [Changing how we talk about research](https://ashjcurtis.github.io/work/research-messaging.html)
+- [The Macmillan Genomics Toolkit](https://ashjcurtis.github.io/work/genomics-toolkit.html)
+- [Rebuilding CCG’s websites](https://ashjcurtis.github.io/work/college-websites.html)
+- [Webpage audit scorecard](https://ashjcurtis.github.io/work/webpage-audit-scorecard.html)
 
-A case study page only shows its image once the file exists. Until then, the image space is hidden.
+## Get in touch
 
-## Editing
+Send me a message on [LinkedIn](https://www.linkedin.com/in/ashleycurtis) if you want to have a chat.
 
-Each page is plain HTML. The home page is `index.html`, the case studies are in `work/`, and all styling is in `style.css`.
+---
 
-Design direction: paper, ink and one blue pencil. Redesigned with unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+Written by me. Designed and built with Claude, using the unslop skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
