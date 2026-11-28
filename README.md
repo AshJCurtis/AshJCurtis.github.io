@@ -23,4 +23,6 @@ Send me a message on [LinkedIn](https://www.linkedin.com/in/ashleycurtis) if you
 
 ---
 
-Written by me. Designed and built with Claude, using the unslop skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
+Content and editorial decisions by me, build and visual design by Claude.
+
+The visual design uses the unslop skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
