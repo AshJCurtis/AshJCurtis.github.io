@@ -1,10 +1,10 @@
 # Ash Curtis, content designer and strategist
 
-I turn complex information into accessible digital experiences.
+I turn confusing information into content that's easy to understand.
 
 This is my portfolio. It has 6 recent projects, with the problem, my approach and the outcome for each.
 
-**[See my portfolio](https://ashjcurtis.github.io)**
+**[Read my portfolio on my Github space](https://ashjcurtis.github.io)**
 
 ![My portfolio headline, with a margin note from me suggesting plainer wording](images/social-preview.png)
 
@@ -23,6 +23,6 @@ Send me a message on [LinkedIn](https://www.linkedin.com/in/ashleycurtis) if you
 
 ---
 
-Content and editorial decisions by me, build and visual design by Claude.
+All content and editorial decisions by me. Build and visual design by Claude. I left nearly 200 comments and amendments to make sure this portfolio is fully in my voice and style.
 
 The visual design uses the unslop skill by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
