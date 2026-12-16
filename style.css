@@ -704,4 +704,5 @@ h2 {
 /* Accessibility pass: small labels reach 4.5:1 */
 .fromto-from .fromto-label, .board-key-label { color: var(--ink-2); }
 
-.alt-link { margin: 16px 0 0; }
+.alt-link { margin: 16px 0 0; text-align: left; font-family: inherit; font-size: 17px; color: var(--ink-2); }
+.alt-link a { color: var(--pencil); text-decoration-thickness: 1px; text-underline-offset: 3px; }
