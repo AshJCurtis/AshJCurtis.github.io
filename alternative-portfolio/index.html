@@ -158,8 +158,8 @@ body{padding-bottom:96px}.in #y2k{display:none}@media(max-width:639px){#undo,#y2
 .y2k nav a{font-size:0;width:48px;height:48px;padding:0;margin:3px 6px;vertical-align:middle;background:center/contain no-repeat;image-rendering:pixelated}.y2k nav a[href="#home"]{background-image:url(d-pebble.png)}.y2k nav a[href="#work"]{background-image:url(d-pizza.png)}.y2k nav a[href="#about"]{background-image:url(d-crab.png)}.y2k nav a[href="#guestbook"]{background-image:url(d-tape.png)}.y2k nav a:hover{animation:wob .5s steps(2) infinite}@keyframes wob{50%{transform:rotate(14deg)}}
 .y2k #y2k,.y2k #side>.dial,.y2k #side>span:has(>.dial){display:none!important}
 /* half-loaded page */
-.dl::before{content:"";position:fixed;inset:0;z-index:-1;background:#c0c0c0;animation:wall 4.3s linear both}
-@keyframes wall{0%,27%{clip-path:inset(0)}31%{clip-path:inset(9% 0 0)}35%{clip-path:inset(9% 0 0)}39%{clip-path:inset(21% 0 0)}44%{clip-path:inset(34% 0 0)}55%{clip-path:inset(34% 0 0)}59%{clip-path:inset(52% 0 0)}64%{clip-path:inset(66% 0 0)}70%{clip-path:inset(66% 0 0)}75%{clip-path:inset(84% 0 0)}82%,100%{clip-path:inset(100% 0 0)}}
+.dl::before{content:"";position:fixed;inset:0;z-index:-1;background:#c0c0c0;animation:wall 3s linear both}
+@keyframes wall{0%,19.4%{clip-path:inset(0)}22.2%{clip-path:inset(9% 0 0)}25.1%{clip-path:inset(9% 0 0)}27.9%{clip-path:inset(21% 0 0)}31.5%{clip-path:inset(34% 0 0)}39.4%{clip-path:inset(34% 0 0)}42.3%{clip-path:inset(52% 0 0)}45.9%{clip-path:inset(66% 0 0)}50.2%{clip-path:inset(66% 0 0)}53.8%{clip-path:inset(84% 0 0)}58.8%,100%{clip-path:inset(100% 0 0)}}
 .dl .all .pan,.dl nav,.dl footer{background:none!important}.dl .all .pan{border-color:transparent;border-style:solid;outline:1px solid #8a8a8a;outline-offset:-1px}
 .dl :is(.pan p,.pan li,.pan h2,.pan h3,.pan .note b,nav,footer button):not(.dk){color:#000!important}.dl :is(.pan li a,.pan p a,footer a,#minis a,#call b):not(.dk){color:#00e!important}.dl .note{border-color:#8a8a8a}.dl .sp,.dl #dvd{visibility:hidden}.dl #side li{animation-play-state:paused}
 #boxes{position:absolute;left:0;top:0;z-index:5;pointer-events:none}#boxes i{position:absolute;border:1px solid;border-color:#808080 #fff #fff #808080;background:linear-gradient(#e02020,#e02020) 6px 6px/5px 5px no-repeat,linear-gradient(#18a018,#18a018) 12px 6px/4px 9px no-repeat,linear-gradient(#2040e0,#2040e0) 6px 12px/5px 4px no-repeat,linear-gradient(#fff,#fff) 4px 4px/14px 14px no-repeat;overflow:hidden}
@@ -216,18 +216,18 @@ function bar(v,e){const g=$('lbar').getContext('2d');g.imageSmoothingEnabled=fal
 const Y2FIRST=true;let first2=()=>{};
 function enter(){if(!bc.contains('in'))return;clearInterval(lt);bc.remove('in','ld');if(!rm)bc.add('dl');first2();if(rm)return;if(bc.contains('y2k'))modem();else bc.remove('dl')}
 /* full Y2K version only: the page arrives like it is 1999: text on grey, empty picture boxes, then the wall and each picture in strips. A press shows it all at once */
-const DT=4300;let undial=()=>{};
+const DT=3000;let undial=()=>{};
 function modem(){const lay=document.createElement('div'),an=[],tm=[];lay.id='boxes';lay.setAttribute('aria-hidden','true');document.body.append(lay);
  const end=()=>{if(!bc.contains('dl'))return;bc.remove('dl');document.querySelectorAll('.dk').forEach(e=>e.classList.remove('dk'));an.forEach(a=>a.cancel());tm.forEach(clearTimeout);lay.remove();removeEventListener('pointerdown',end,true);removeEventListener('keydown',end,true)};
  undial=end;
  const late=[...document.querySelectorAll('#logo,nav a,canvas.gl,.note b img,.junk img,#lh,#minis .ic,#flip,.dialbox,#amp,#deck,#hits')].map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width&&r.bottom>0&&r.top<innerHeight);
  /* top to bottom, but the line stalls now and then and some pictures overtake others */
  const n=late.length,rank=late.map(([e,r],i)=>[i,r.top+Math.random()*190]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
- rank.forEach((k,i)=>{const [e,r]=late[k],big=e.id=='logo',gl=e.classList.contains('gl'),q=i/Math.max(1,n-1),stall=q>.55?480:q>.25?220:0,at=big?650:850+q*1950+stall,d=big?1500:Math.min(1100,220+r.height*3.2),s=Math.max(4,Math.round(r.height/(big?11:9)));
+ rank.forEach((k,i)=>{const [e,r]=late[k],big=e.id=='logo',gl=e.classList.contains('gl'),q=i/Math.max(1,n-1),stall=q>.55?240:q>.25?110:0,at=big?325:425+q*1450+stall,d=big?1000:Math.min(800,180+r.height*2.6),s=Math.max(4,Math.round(r.height/(big?11:9)));
   an.push(e.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:d,delay:at,easing:`steps(${s},end)`,fill:'both'}));
   if(!gl){const b=document.createElement('i');b.style.cssText=`left:${r.left+scrollX}px;top:${Math.max(6,r.top)+scrollY}px;width:${r.width}px;height:${r.bottom-Math.max(6,r.top)}px`;lay.append(b);tm.push(setTimeout(()=>b.remove(),at+d*.35))}});
  /* words change colour as the wall arrives behind them. Same stops as the wall keyframes */
- const WL=[[0,27],[9,31],[21,39],[34,44],[52,59],[66,64],[84,75],[100,82]];document.querySelectorAll('.pan p,.pan li,.pan h2,.pan h3,.pan a,.note b,#call b,nav,footer a,footer button').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;const y=Math.min(100,Math.max(0,(r.top+r.height*.6)/innerHeight*100)),k=WL.findIndex(w=>w[0]>=y),[a,b]=WL[Math.max(0,k-1)],[c,d]=WL[k];tm.push(setTimeout(()=>e.classList.add('dk'),DT/100*(b+(d-b)*(c>a?(y-a)/(c-a):0))))});
+ const WL=[[0,19.4],[9,22.2],[21,27.9],[34,31.5],[52,42.3],[66,45.9],[84,53.8],[100,58.8]];document.querySelectorAll('.pan p,.pan li,.pan h2,.pan h3,.pan a,.note b,#call b,nav,footer a,footer button').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;const y=Math.min(100,Math.max(0,(r.top+r.height*.6)/innerHeight*100)),k=WL.findIndex(w=>w[0]>=y),[a,b]=WL[Math.max(0,k-1)],[c,d]=WL[k];tm.push(setTimeout(()=>e.classList.add('dk'),DT/100*(b+(d-b)*(c>a?(y-a)/(c-a):0))))});
  tm.push(setTimeout(end,DT));setTimeout(()=>{addEventListener('pointerdown',end,true);addEventListener('keydown',end,true)},350)}
 const next=()=>{if(!bc.contains('ld'))load();else if(performance.now()-l0>500)enter()};$('intro').onclick=next;addEventListener('keydown',e=>{if(e.key=='Escape')next()});if(bc.contains('in'))$('enter').focus({focusVisible:false});
 
