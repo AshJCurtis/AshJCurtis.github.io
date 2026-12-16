@@ -63,6 +63,10 @@ mark{background:none;color:inherit}
 .note{color:var(--pencil);margin:0 0 20px;padding-left:12px;border-left:3px solid var(--pencil);max-width:60ch}.note b{display:flex;align-items:center;gap:6px;font-size:22px}.note p{margin:0}
 .type span{animation:pop .01s both}@keyframes pop{from{opacity:0}}
 p mark{background:linear-gradient(var(--pencil),var(--pencil)) no-repeat 0 100%/100% 2px;animation:line .8s .3s both}@keyframes line{from{background-size:0 2px}to{background-size:100% 2px}}
+#deck{position:relative;display:block;width:100%;max-width:456px;margin:32px auto 8px;padding:0;border:0;background:none;min-height:0}#deck:hover{background:none}#deck img{display:block;width:100%;height:auto}
+#spin{position:absolute;left:17.378%;top:36.154%;width:44.512%;height:25.385%;background:url(spin.png) 0 0/1600% 100%;image-rendering:pixelated;animation:spin 1.8s steps(16,jump-none) infinite}@keyframes spin{to{background-position:100% 0}}
+#arm{position:absolute;left:42.378%;top:39.615%;width:39.329%;height:24.615%;background:url(arm.png) 0 0/1100% 100%;image-rendering:pixelated}
+body:not(.y2k) #amp,.y2k #deck{display:none}
 #amp{position:relative;max-width:448px;margin:32px auto 8px}#amp img,#ampc{display:block;width:100%;height:auto;image-rendering:pixelated}#ampc{position:absolute;inset:0;pointer-events:none}
 #amp button{position:absolute;top:27%;width:12.1%;height:11.5%;padding:0;border:0;min-height:0;background:none}#aprev{left:37.6%}#aplay{left:49.7%}#apause{left:61.8%}#astop{left:73.9%}#amp button:active{background:#0006}@media(hover:hover){#amp button:hover{background:#ffffff40}}
 .dialbox{position:relative}.dialbox img{display:block;width:100%;height:auto}.dialbox canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -88,7 +92,7 @@ footer{margin-top:8px;color:var(--pan);font-size:19px;display:flex;gap:4px 16px;
     <h2 class="head">I <mark>turn complex information into accessible digital experiences</mark></h2><aside class="note type"><b><img src="d-pencil.png" width="30" height="30" alt="">Ash Curtis</b><p><span style="animation-delay:1.50s">Let’s</span> <span style="animation-delay:1.59s">change</span> <span style="animation-delay:1.68s">this</span> <span style="animation-delay:1.77s">to</span> <span style="animation-delay:1.86s">‘turn</span> <span style="animation-delay:1.95s">confusing</span> <span style="animation-delay:2.04s">information</span> <span style="animation-delay:2.13s">into</span> <span style="animation-delay:2.22s">content</span> <span style="animation-delay:2.31s">that’s</span> <span style="animation-delay:2.40s">easy</span> <span style="animation-delay:2.49s">to</span> <span style="animation-delay:2.58s">understand’.</span> <span style="animation-delay:2.67s">That’s</span> <span style="animation-delay:2.76s">much</span> <span style="animation-delay:2.85s">plainer</span> <span style="animation-delay:2.94s">and</span> <span style="animation-delay:3.03s">simpler</span></p></aside>
     <p>I’m Ash Curtis, a digital content manager, designer and editor with 16 years’ experience across charity, digital marketing, education, local government and sport.</p>
     <h2>My recent work</h2><div id="minis"><a href="#chelsea-flower-show"><span class="ic" style="background-image:url(s-garden.png)" aria-hidden="true"></span>RHS Chelsea Flower Show garden</a><a href="#give-back-tv-advert"><span class="ic" style="background-image:url(s-tv.png)" aria-hidden="true"></span>Give back what Parkinson’s takes</a><a href="#research-messaging"><span class="ic" style="background-image:url(s-board.png)" aria-hidden="true"></span>Changing how we talk about research</a><a href="#genomics-toolkit"><span class="ic" style="background-image:url(s-dna.png)" aria-hidden="true"></span>The Macmillan Genomics Toolkit</a><a href="#college-websites"><span class="ic" style="background-image:url(s-town.png)" aria-hidden="true"></span>Rebuilding CCG’s websites</a><a href="#webpage-audit-scorecard"><span class="ic" style="background-image:url(s-arcade.png)" aria-hidden="true"></span>Webpage audit scorecard</a></div>
-    <div id="amp" role="group" aria-label="King Gizzard and the Lizard Wizard - Crumbling Castle"><img src="amp.png" width="256" height="296" alt=""><canvas id="ampc" width="256" height="296" aria-hidden="true"></canvas><button id="aprev" aria-label="Back to start"></button><button id="aplay" aria-label="Play"></button><button id="apause" aria-label="Pause music"></button><button id="astop" aria-label="Stop"></button></div>
+    <button id="deck" aria-label="King Gizzard and the Lizard Wizard, Polygondwanaland" aria-pressed="true"><img src="deck.png" width="328" height="260" alt=""><span id="spin"></span><span id="arm"></span></button><div id="amp" role="group" aria-label="King Gizzard and the Lizard Wizard - Crumbling Castle"><img src="amp.png" width="256" height="296" alt=""><canvas id="ampc" width="256" height="296" aria-hidden="true"></canvas><button id="aprev" aria-label="Back to start"></button><button id="aplay" aria-label="Play"></button><button id="apause" aria-label="Pause music"></button><button id="astop" aria-label="Stop"></button></div>
   </div>
 
 <style>
@@ -143,7 +147,7 @@ label{display:block;margin-bottom:12px;max-width:520px}#gbl{margin:20px 0}#gbl .
 /* glitter headings are drawn by glitz() in the script, frame by frame like an old GIF */
 .y2k .pan h2,.y2k .pan h3{position:relative;width:fit-content;max-width:100%}
 .sp{position:absolute;--z:30px;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);pointer-events:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAA8CAYAAACtrX6oAAACoklEQVR42u1bS67CMAyMewHY8Q7DBhYcgvvBHWDBBg7Dkhv4LVCeoqhtajt5SaoZqVKQ4njiSdx8qHPAH5iZ19anAbKuGxC44ExfY0boOs1KbFN1c7aFGVwBREShMHGZiAgpuqHU5n1KfMci1xA3xXdYY3qWDpAxkTQia8TVcl7Mr2SwtZ2NA2id7WEblkDGXObamuMt5WyJFbU6EzVpLuy0xF4zsHL4tdq29r5vbiUc23lYUqzGf43+YpskrD9VhkjYB0PgXk+oIBz23ziLBiAwAIEhMCB5V+8fnLMeUCD45q1Nwo+ER8mBgBmsBL2OFAoTl+l1xHVhS6nN+5T4jkWuIW6K77DG9CwdILx/sHsevj+eB7XIGnG1nPu8LhzpZCpgSwITtpH1unDG9xxvKedcseo+RfP+wf4R24XQ2Cv8Wm27XambVsKWwaEU15pqa/QX2yShr6kyRMI+GAI3d12IkyxcFzqcRQMQGIDAAATOjvNn2bt6aT2gQPCti6yUHwmPkgMBM1iJ65YoFCYuX7f4urCp1OZ9SnzHItcQN8V3WGN6lg6Q84f5svmWLxu9yBpxtZxdj9eFY51MBWxJYMI2cl4Xzvme4y3lnCtW3afo84fZP1K7EBp7jV+rbbcrdQtpS6C04lpTbY3+Ypsk9DVVhkjYB0Ng19htEk6ycF3ocBYNQGAAAgMQuMC7+n3inPWAAsE3/6sy4UfCo+RAwAxWgn7uFAoTl+nnjuvCllKb9ynxHYtcQ9wU32GN6Vk6QPh9Yre7fX/sbmqRNeJqOff5deFIJ1MBWxKYsI2sXxfO+J7jLeWcK1bdp2h+n9g/YrsQGnuFX6tttyt100rYMjiU4lpTbY3+Ypsk9DVVhkjYB0Pg5r4uxEkWrgsdzqKB/8AvunXfdeA/2BMAAAAASUVORK5CYII=) 57.1428% var(--c,0)/800% 400%;image-rendering:pixelated;animation:tw 1.2s steps(8,jump-none) infinite}@keyframes tw{from{background-position-x:0}to{background-position-x:100%}}
-#spk{position:fixed;inset:0;z-index:27;pointer-events:none;overflow:hidden}.y2k #minis a{position:relative}
+.y2k #minis a{position:relative}
 .y2k{padding-bottom:96px}@media(max-width:639px){#undo{font-size:20px;line-height:1.1;padding:8px 12px;max-width:150px;text-wrap:balance}}
 @media(max-width:639px){.y2k #side h2{font-size:18px}}
 .y2k .pan>div>h2:not(.head){animation:blink 1.6s steps(1) infinite}@keyframes blink{70%{opacity:.15}}
@@ -151,7 +155,7 @@ label{display:block;margin-bottom:12px;max-width:520px}#gbl{margin:20px 0}#gbl .
 .y2k nav a{font-size:0;width:48px;height:48px;padding:0;margin:3px 6px;vertical-align:middle;background:center/contain no-repeat;image-rendering:pixelated}.y2k nav a[href="#home"]{background-image:url(d-pebble.png)}.y2k nav a[href="#work"]{background-image:url(d-pizza.png)}.y2k nav a[href="#about"]{background-image:url(d-crab.png)}.y2k nav a[href="#guestbook"]{background-image:url(d-tape.png)}.y2k nav a:hover{animation:wob .5s steps(2) infinite}@keyframes wob{50%{transform:rotate(14deg)}}
 .y2k #y2k,.y2k #side>.dial,.y2k #side>span:has(>.dial){display:none!important}
 </style>
-<button id="undo" hidden>Ok, less garish please</button><div id="spk" aria-hidden="true"></div><img id="dvd" src="me.png" alt="" hidden><div id="pops"></div><div id="tray"></div>
+<button id="undo" hidden>Ok, less garish please</button><img id="dvd" src="me.png" alt="" hidden><div id="pops"></div><div id="tray"></div>
 
 <script>
 {
@@ -169,7 +173,7 @@ function view(){const q=location.hash.slice(1),h=V.includes(q)?q:'home',n=V.inde
  document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+n?a.setAttribute('aria-current',h==n?'page':'true'):a.removeAttribute('aria-current'));
  $('strip').hidden=V.indexOf(h)<4;document.querySelectorAll('#strip a').forEach(a=>a.hash=='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('frame').scrollTop=0;if(!first)document.querySelector('nav').scrollIntoView({block:'start'});first=false}
-addEventListener('hashchange',view);view();
+addEventListener('hashchange',view);view();addEventListener('hashchange',()=>requestAnimationFrame(()=>arm()));
 
 /* logo with a rippling reflection */
 const c=$('logo'),x=c.getContext('2d'),im=new Image();
@@ -208,7 +212,13 @@ const next=()=>{if(!bc.contains('ld'))load();else if(performance.now()-l0>500)en
 
 setInterval(()=>{if(calm||document.hidden)return;t++;if(im.complete)ripple()},105);
 
-/* the media player: an original, deliberately grubby early 2000s skin at 256 x 296 pixels. No sound */
+/* record player: press to lift the needle into its holder, press again to put it back on the record.
+   af is the arm frame (0 = on the record, last = in the holder), sp the record's speed */
+const AN=11;let on=true,af=0,sp=1,dt=0;
+const platter=()=>$('spin').getAnimations()[0],arm=()=>{$('arm').style.backgroundPosition=af/(AN-1)*100+'% 0';const a=platter();if(a)a.playbackRate=sp};
+function turn(){const go=on?(sp>=.6?-1:0):1;af=Math.min(AN-1,Math.max(0,af+go));const want=on?1:af>=2?0:1;sp+=Math.sign(want-sp)*Math.min(.12,Math.abs(want-sp));arm();if(af==(on?0:AN-1)&&sp==want){clearInterval(dt);dt=0}}
+$('deck').onclick=()=>{on=!on;$('deck').setAttribute('aria-pressed',on);if(rm||calm){clearInterval(dt);dt=0;af=on?0:AN-1;sp=on?1:0;arm()}else if(!dt)dt=setInterval(turn,85)};
+/* the media player, in the full Y2K version only: an original, deliberately grubby early 2000s skin at 256 x 296 pixels. No sound */
 {const g=$('ampc').getContext('2d'),NAME='King Gizzard and the Lizard Wizard - Crumbling Castle',B=13,lv=Array(B).fill(0),pk=Array(B).fill(0),eq=[.8,.7,.55,.4,.3,.35,.5,.65,.8,.9],et=[...eq],memo={};let play=!rm,secs=0,mx=0,n=0;
  /* hard-edged text, no smoothing */
  const word=(t,c,z=16)=>{const k=t+c+z;if(memo[k])return memo[k];const o=document.createElement('canvas'),q=o.getContext('2d',{willReadFrequently:true});q.font=z+'px Pix,monospace';o.width=Math.ceil(q.measureText(t).width)+2;o.height=z+4;q.font=z+'px Pix,monospace';q.textBaseline='alphabetic';q.fillStyle=c;q.fillText(t,1,z-2);const d=q.getImageData(0,0,o.width,o.height);for(let i=3;i<d.data.length;i+=4)d.data[i]=d.data[i]>110?255:0;q.putImageData(d,0,0);return memo[k]=o};
@@ -223,7 +233,7 @@ setInterval(()=>{if(calm||document.hidden)return;t++;if(im.complete)ripple()},10
   for(let k=0;k<12;k++){const a=k*Math.PI/6,on=go&&(k+n)%4==0,x=Math.round(48+34*Math.cos(a)),y=Math.round(66+34*Math.sin(a));if(on){g.fillStyle=['#ff1493','#ffe400','#00f0ff'][(k+n>>2)%3];g.fillRect(x-2,y-2,4,4);g.fillStyle='#fff';g.fillRect(x-1,y-1,1,1)}}
   if(go&&n%46<3){g.fillStyle='#0b1c5a';g.beginPath();g.arc(48,66,22,0,7);g.fill();g.fillStyle='#4aa0ff';g.fillRect(28,66,40,1)}};
  let seen=false,was=0;new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)draw()}).observe($('amp'));
- setInterval(()=>{const now=performance.now(),d=Math.min(.5,(now-was)/1000);was=now;if(calm||document.hidden)return;const run=play&&!rm;if(run){secs=(secs+d)%6000;mx+=3;n++;if(n%5==0)et[Math.random()*10|0]=.1+Math.random()*.9;for(let i=0;i<10;i++)eq[i]+=(et[i]-eq[i])*.35}if(seen&&(run||pk.some(v=>v>.01)))draw()},110);
+ setInterval(()=>{const now=performance.now(),d=Math.min(.5,(now-was)/1000);was=now;if(calm||document.hidden)return;const run=play&&!rm&&bc.contains('y2k');if(run){secs=(secs+d)%6000;mx+=3;n++;if(n%5==0)et[Math.random()*10|0]=.1+Math.random()*.9;for(let i=0;i<10;i++)eq[i]+=(et[i]-eq[i])*.35}if(seen&&(run||pk.some(v=>v>.01)))draw()},110);
  const act=f=>()=>{f();if((calm||rm)&&!play){lv.fill(0);pk.fill(0)}draw()};
  $('aplay').onclick=act(()=>play=true);$('apause').onclick=act(()=>play=false);$('astop').onclick=act(()=>{play=false;secs=mx=0});$('aprev').onclick=act(()=>secs=mx=0);draw();document.fonts?.load('16px Pix').then(()=>{for(const k in memo)delete memo[k];draw()})}
 const label=()=>{$('calm').textContent=calm?'Play':'Pause';$('calm').setAttribute('aria-pressed',calm);document.body.classList.toggle('calm',calm)};label();$('calm').onclick=()=>{calm=!calm;label()};
@@ -245,11 +255,11 @@ const el=(n,...k)=>{const e=document.createElement(n);e.append(...k);return e};
   if(!still()){b.x+=b.u;b.y+=b.v;if(b.x<0||b.x>W-88){b.u*=-1;b.x=Math.min(W-88,Math.max(0,b.x))}if(b.y<0||b.y>H-88){b.v*=-1;b.y=Math.min(H-88,Math.max(0,b.y))}}dvd.style.transform=`translate(${b.x}px,${b.y}px)`}
  /* the header name burns like the intro */
  let ft=0;const fire=()=>{if(!y2)return;if(!still()&&!document.hidden&&scrollY<c.offsetTop+c.offsetHeight)blaze(c);ft=setTimeout(()=>requestAnimationFrame(fire),62)};
- /* sparkle sprites on every silver heading, and all over the page. Each one jumps somewhere new after it twinkles */
+ /* sparkle sprites on every silver heading. Each one jumps somewhere new after it twinkles */
  const spot=i=>{i.style.left=Math.random()*100+'%';i.style.top=Math.random()*100+'%'};
  const star=(box,z)=>{const i=el('i');i.className='sp';i.setAttribute('aria-hidden','true');i.style.setProperty('--z',z*15+'px');i.style.setProperty('--c',[0,0,33.333,66.667,100][Math.random()*5|0]+'%');i.style.animationDelay=-Math.random()*1.2+'s';i.style.animationDuration=.9+Math.random()*.8+'s';spot(i);box.append(i)};
  document.addEventListener('animationiteration',e=>{if(e.animationName=='tw')spot(e.target)});
- const sparkle=v=>{document.querySelectorAll('.sp').forEach(i=>i.remove());if(!v)return;document.querySelectorAll('.pan h2,.pan h3,#minis a').forEach(h=>{const big=h.classList.contains('head'),m=h.matches('#minis a');for(let i=0;i<(big?8:m?2:3);i++)star(h,big?1+(i%3==0):1)});for(let i=0;i<Math.min(44,innerWidth*innerHeight/14000);i++)star($('spk'),1+i%3)};
+ const sparkle=v=>{document.querySelectorAll('.sp').forEach(i=>i.remove());if(!v)return;document.querySelectorAll('.pan h2,.pan h3,#minis a').forEach(h=>{const big=h.classList.contains('head'),m=h.matches('#minis a');for(let i=0;i<(big?8:m?2:3);i++)star(h,big?1+(i%3==0):1)});};
  /* silver letters, a fizzing glitter border and a pink glow, drawn at one dot per pixel over the real text */
  const FR=4,SPK=['#ffffff','#ffffff','#ffffff','#e3e8f2','#b9c1d1','#8f99ad','#ff4fc0','#ff9be0','#36d8ff','#3f55ff','#ffe84a','#4dff7a'].map(c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)));let gls=[],gt=0;
  const glitz=h=>{const b=h.getBoundingClientRect();if(!b.width)return;const cs=getComputedStyle(h),fs=parseFloat(cs.fontSize),R=h.classList.contains('head')?Math.round(fs/8.5):Math.max(2.5,Math.round(fs/8)),pad=Math.ceil(R+6),W=Math.ceil(b.width)+pad*2,H=Math.ceil(b.height)+pad*2,ch=[],tw=document.createTreeWalker(h,4),rg=document.createRange();
@@ -268,7 +278,7 @@ const el=(n,...k)=>{const e=document.createElement(n);e.append(...k);return e};
   const o=document.createElement('canvas');o.className='gl';o.width=W;o.height=H;o.setAttribute('aria-hidden','true');o.style.cssText=`left:${-pad}px;top:${-pad}px;width:${W}px;height:${H}px`;o.getContext('2d').drawImage(fr[0],0,0);h.prepend(o);gls.push([o,fr])};
  const glitter=v=>{clearInterval(gt);gls.forEach(q=>q[0].remove());gls=[];if(!v)return;document.querySelectorAll('.pan h2,.pan h3,#minis a').forEach(glitz);let f=0;gt=setInterval(()=>{if(still()||document.hidden)return;f++;for(const [o,fr] of gls){const b=o.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;const g=o.getContext('2d');g.clearRect(0,0,o.width,o.height);g.drawImage(fr[f%FR],0,0)}},140)};
  let rz=0;const again=()=>{if(y2){clearTimeout(rz);rz=setTimeout(()=>glitter(y2),120)}};addEventListener('resize',again);addEventListener('hashchange',()=>{if(y2)glitter(true)});
- function set(v,k){if(v==y2)return;sparkle(v);y2=v;bc.toggle('y2k',v);clearTimeout(ft);c.height=v?290:164;if(v){blaze(c);fire()}else ripple();glitter(v);$('undo').hidden=dvd.hidden=!v;
+ function set(v,k){if(v==y2)return;sparkle(v);y2=v;bc.toggle('y2k',v);clearTimeout(ft);c.height=v?290:164;if(v){blaze(c);fire()}else ripple();glitter(v);$('undo').hidden=dvd.hidden=!v;if(!v)requestAnimationFrame(()=>arm());
   if(v){np=0;frame();location.hash='home';scrollTo(0,0);$('frame').scrollTop=0;k&&$('undo').focus({preventScroll:true});[3,1,0].map(i=>V[4+i]).forEach((id,i)=>setTimeout(()=>y2&&popCase(id),900+i*700))}
   else{cancelAnimationFrame(raf);pops.replaceChildren();tray.replaceChildren();fit();$('y2k').scrollIntoView({block:'center'});k&&$('y2k').focus({preventScroll:true})}}
  $('y2k').onclick=e=>set(true,!e.detail);$('undo').onclick=e=>set(false,!e.detail);addEventListener('resize',fit);addEventListener('keydown',e=>{if(e.key=='Escape'&&y2)set(false,true)})}
