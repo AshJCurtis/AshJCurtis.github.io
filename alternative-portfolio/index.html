@@ -214,11 +214,12 @@ function load(){if(!bc.contains('in')||bc.contains('ld'))return;bc.add('ld');l0=
 function bar(v,e){const g=$('lbar').getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,230,44);const end=4+Math.round(v*1.92),yy=x=>36+Math.round(Math.sin(x*.21)*1.2+Math.sin(x*.067)*1.4);
  g.fillStyle='#1c4a3e';for(let x=4;x<196;x+=6)g.fillRect(x,37,2,2);g.fillStyle='#5b8cff';for(let x=4;x<=end;x++)g.fillRect(x,yy(x),1,3);const j=rm?0:Math.round(Math.sin(e*.03));if(pen.complete)g.drawImage(pen,end-1,yy(end)-27+j)}
 const Y2FIRST=true;let first2=()=>{};
-function enter(){if(!bc.contains('in'))return;clearInterval(lt);bc.remove('in','ld');if(!rm)bc.add('dl');first2();if(!rm)dial()}
-/* the page arrives like it is 1999: text on grey, empty picture boxes, then the wall and each picture in strips. A press shows it all at once */
-const DT=4300;
-function dial(){const lay=document.createElement('div'),an=[],tm=[];lay.id='boxes';lay.setAttribute('aria-hidden','true');document.body.append(lay);
+function enter(){if(!bc.contains('in'))return;clearInterval(lt);bc.remove('in','ld');if(!rm)bc.add('dl');first2();if(rm)return;if(bc.contains('y2k'))modem();else bc.remove('dl')}
+/* full Y2K version only: the page arrives like it is 1999: text on grey, empty picture boxes, then the wall and each picture in strips. A press shows it all at once */
+const DT=4300;let undial=()=>{};
+function modem(){const lay=document.createElement('div'),an=[],tm=[];lay.id='boxes';lay.setAttribute('aria-hidden','true');document.body.append(lay);
  const end=()=>{if(!bc.contains('dl'))return;bc.remove('dl');document.querySelectorAll('.dk').forEach(e=>e.classList.remove('dk'));an.forEach(a=>a.cancel());tm.forEach(clearTimeout);lay.remove();removeEventListener('pointerdown',end,true);removeEventListener('keydown',end,true)};
+ undial=end;
  const late=[...document.querySelectorAll('#logo,nav a,canvas.gl,.note b img,.junk img,#lh,#minis .ic,#flip,.dialbox,#amp,#deck,#hits')].map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width&&r.bottom>0&&r.top<innerHeight);
  /* top to bottom, but the line stalls now and then and some pictures overtake others */
  const n=late.length,rank=late.map(([e,r],i)=>[i,r.top+Math.random()*190]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
@@ -307,7 +308,7 @@ const el=(n,...k)=>{const e=document.createElement(n);e.append(...k);return e};
   sparkle(v);y2=v;bc.toggle('y2k',v);clearTimeout(ft);c.height=v?290:164;if(v){blaze(c);fire()}else ripple();glitter(v);$('undo').hidden=dvd.hidden=!v;
   fr.scrollTop=at*(fr.scrollHeight-fr.clientHeight);if(y>0)scrollBy({top:nv.getBoundingClientRect().top-top,behavior:'instant'});
   if(v){np=0;frame();k&&$('undo').focus({preventScroll:true});if(open)[3,1,0].map(i=>V[4+i]).forEach((id,i)=>setTimeout(()=>y2&&popCase(id),(bc.contains('dl')?DT:0)+700+i*700))}
-  else{requestAnimationFrame(()=>arm());cancelAnimationFrame(raf);pops.replaceChildren();tray.replaceChildren();fit();k&&$('y2k').focus({preventScroll:true})}}
+  else{undial();requestAnimationFrame(()=>arm());cancelAnimationFrame(raf);pops.replaceChildren();tray.replaceChildren();fit();k&&$('y2k').focus({preventScroll:true})}}
   const pick=v=>{try{sessionStorage.setItem('y2',v?1:0)}catch{}};$('y2k').onclick=e=>{pick(1);set(true,!e.detail)};$('undo').onclick=e=>{pick(0);set(false,!e.detail)};addEventListener('resize',fit);addEventListener('keydown',e=>{if(e.key=='Escape'&&y2){pick(0);set(false,true)}});
  first2=()=>{let p;try{p=sessionStorage.getItem('y2')}catch{}const l=location.hash.slice(1);if(p==='1')set(true);else if(Y2FIRST&&!rm&&p!=='0'&&(!l||l=='home')){pick(1);set(true,false,true)}};if(!bc.contains('in'))first2()}
 
