@@ -703,3 +703,5 @@ h2 {
 
 /* Accessibility pass: small labels reach 4.5:1 */
 .fromto-from .fromto-label, .board-key-label { color: var(--ink-2); }
+
+.alt-link { margin: 16px 0 0; }
